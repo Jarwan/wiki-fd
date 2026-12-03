@@ -14,12 +14,9 @@ integration, links to related articles, and a list of sources.
 
 - [Gauss equations](articles/gauss_equations.md)
 - [Local orbital frames](articles/local_orbital_frames.md)
-
-## Examples
-
-- [Lorem Ipsum](examples/lorem-ipsum.md) — demonstrates LaTeX formulas
-- [Dolor Sit Amet](examples/dolor-sit-amet.md) — demonstrates a Plotly chart
-- [Consectetur Adipiscing](examples/consectetur-adipiscing.md) — demonstrates highlighted code blocks
+- [Frames](articles/frames.md)
+- [Orbital elements](articles/orbital_elements.md)
+- [TLE](articles/tle.md)
 
 ## Sources
 
