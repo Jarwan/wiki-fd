@@ -6,7 +6,68 @@ Parameters and set of parameters describing the instantaneous state of an object
 
 ## Body
 
-### Common element sets
+### Common Elements
+
+#### Elliptic parameters
+
+##### Semi-major axis $a$
+##### Eccentricity $e$
+##### Eccentricity vector $\vec{e} = (e_x,e_y)$
+
+$$
+\vec{e} = \frac{1}{\mu} \Big( (v^2 - \frac{\mu}{r})\vec{r} - (\vec{r} \cdot \vec{v})\vec{v} \Big)
+$$
+
+##### Semi-parameter $p$
+
+$$
+p = a (1-e^2)
+$$
+
+##### Semi-minor axis $b$
+
+#### Orbital plane rotation
+
+##### Right Ascension of Ascending Node $\Omega$
+
+##### Inclination $i$
+
+##### Argument of periapsis $\omega$
+
+#### Longitude of periapsis $\tilde\omega$
+
+$$
+\tilde\omega = \Omega + \omega
+$$
+
+Only useful if $i \approx 0$.
+
+#### True longitude of periapsis $\tilde\omega_{true}$
+
+Useful for very low inclinations ($i\approx 0$) **but valid for any inclination**, combines $\omega$ and $\Omega$.
+
+Angle of periapsis measured eastward from vernal equinox ($\vec{I}$ vector in geocentric coordinated system, see [Frames](articles/frames.md)).
+
+$$
+\cos{\tilde\omega_{true}} = \frac{\vec{I} \cdot \vec{e}}{\vert\vec{I}\vert \vert\vec{e}\vert}
+$$
+
+If ($e_y < 0$) then $\tilde\omega_{true} = 2\pi - \tilde\omega_{true}$
+
+When $i\approx 0$, $\tilde\omega_{true} \approx \tilde\omega$
+
+#### Object position in the ellipse
+
+##### Mean anomaly $M$
+
+##### Eccentric anomaly $E$
+
+##### True anomaly $\nu$
+
+##### Argument of latitude $\lambda$
+
+
+### Element sets
 
 #### Keplerian elements
 
@@ -22,57 +83,67 @@ $$
 
 #### Equinoctial elements
 
+$$
+\{ a, h_e, k_e, p_e, q_e, L_{M} \}
+$$
+
+$$
+h_e = e \sin(\Omega + \omega)
+$$
+
+$$
+k_e = e \cos(\Omega + \omega)
+$$
+
+$$
+p_e = \tan\frac{i}{2}\sin\Omega
+$$
+
+$$
+q_e = \tan\frac{i}{2}\cos\Omega
+$$
+
+Mean longitude :
+
+$$
+L_{M} = \Omega + \omega + M
+$$
+
 ##### Singularities
 
-### Elements
+Undefined if $i = 180°$.
 
-#### Elliptic parameters
-
-##### Semi-major axis $a$
-##### Eccentricity $e$
-##### Eccentricity vector $\vec{e} = (e_x,e_y)$
-##### Semi-parameter $p$
-##### Semi-minor axis $b$
-
-#### Orbital plane rotation
-
-##### Right Ascension of Ascending Node $\Omega$
-
-##### Inclination $i$
-
-##### Argument of periapsis $\omega$
-
-#### Longitude of periapsis $\~{\omega}$
+#### Modified Equinoctial elements
 
 $$
-\~{\omega} = \Omega + \omega
+\{ p, f_{me}, g_{me}, h_{me}, k_{me}, L_\nu \}
 $$
 
-Only useful if $i \approx 0$.
-
-#### True longitude of periapsis $\~{\omega}_{true}$
-
-Useful for very low inclinations ($i\approx 0$) **but valid for any inclination**, combines $\omega$ and $\Omega$.
-
-Angle of periapsis measured eastward from vernal equinox ($\vec{I}$ vector in geocentric coordinated system, see [Frames](articles/frames.md)).
+$$
+f_{me} = e \cos(\Omega + \omega)
+$$
 
 $$
-\cos{\~{\omega}_{true}} = \frac{\vec{I} \cdot \vec{e}}{\vert\vec{I}\vert \vert\vec{e}\vert}
+g_{me} = e \sin(\Omega + \omega)
 $$
-If ($e_y < 0$) then $\~{\omega}_{true} = 2\pi - \~{\omega}_{true}$
 
-When $i\approx 0$, $\~{\omega}_{true} \approx \~{\omega}$
+$$
+h_{me} = \tan\frac{i}{2}\cos\Omega
+$$
 
-#### Object position in the ellipse
+$$
+k_{me} = \tan\frac{i}{2}\sin\Omega
+$$
 
-##### Mean anomaly $M$
+True longitude :
 
-##### Eccentric anomaly $E$
+$$
+L_\nu = \Omega + \omega + \nu
+$$
 
-##### True anomaly $\nu$
+##### Singularities
 
-##### Argument of latitude $\lambda$
-
+Undefined if $i = 180°$.
 
 ## See also
 
@@ -80,3 +151,4 @@ When $i\approx 0$, $\~{\omega}_{true} \approx \~{\omega}$
 ## Sources
 
 - Vallado. Fundamentals of Astrodynamics and Applications Fourth Edition. §2
+- [AI Solution documentation - Orbit elements types](https://ai-solutions.com/_help_Files/orbit_element_types.htm)

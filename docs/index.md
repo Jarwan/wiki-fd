@@ -21,3 +21,4 @@ integration, links to related articles, and a list of sources.
 ## Sources
 
 - [Zensical documentation](https://zensical.org/docs/)
+- [Mathjax documentation](https://docs.mathjax.org/en/latest/)
